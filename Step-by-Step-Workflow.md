@@ -50,9 +50,20 @@ stateDiagram-v2
     Shipped --> [*]
 ```
 
-Run `sdd status` at any time to see which state each feature is in.
+Run `sdd next` at any time: it names the state of each feature and the single next action.
 
 ---
+
+## Before the first feature · Guided setup *(once per repository)*
+
+| | |
+|---|---|
+| **You say** | "Set up spec-driven development in this repository" (or `/sdd-setup`) |
+| **Agent does** | Explains what it detected, asks only the open questions one at a time, records your answers |
+| **You decide** | Which optional checks stay on. Each can be switched off with its cost stated: [Lifecycle Options](Lifecycle-Options) |
+| **Empty repository** | `/sdd-scaffold` proposes a folder structure for your stack and builds it after you approve: [Project Structure](Project-Structure) |
+
+A phase below that belongs to a check you switched off is skipped, and every report says so.
 
 ## Phase 0 · Discover *(once per repository)*
 

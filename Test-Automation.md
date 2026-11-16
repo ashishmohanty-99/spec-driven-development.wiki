@@ -1,6 +1,6 @@
 # Test Automation
 
-The spec that defines "done" also generates the test that proves it.
+The spec that defines "done" also generates the test that proves it, in a form your stack can run.
 
 ```mermaid
 flowchart LR
@@ -10,6 +10,22 @@ flowchart LR
     T -->|REQ ids| V[sdd verify]
     T --> R[sdd regression]
 ```
+
+## Three forms, chosen for your stack
+
+| Form | You get | Runs with | Steps are written in |
+|---|---|---|---|
+| `playwright-python` | `tests/e2e/test_<feature>.py` | `pytest tests/e2e` | `ui_connector.py` |
+| `playwright-ts` | `tests/e2e/<feature>.spec.ts` | `npx playwright test tests/e2e` | `ui-connector.ts` |
+| `gherkin` | `tests/e2e/<feature>.feature` | Cucumber-JVM, Reqnroll, godog, Behat, cucumber-rs, behave… | your project's language |
+
+The form is detected at setup (TypeScript/JavaScript, Python, or Gherkin for everything else) and can be changed:
+
+```bash
+sdd answer e2e-framework gherkin
+```
+
+The examples below show the Python form; the other two follow the same flow.
 
 ## 1. Write scenarios in the spec
 

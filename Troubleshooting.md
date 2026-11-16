@@ -47,11 +47,24 @@
 | Agent asks for your API key | Do not give it. It is told never to ask; the command is yours to run |
 | Profile has wrong commands | Correct them under "Human-supplied context"; re-scans keep that section |
 
+## Setup and lifecycle
+
+| Symptom | Fix |
+|---|---|
+| Not sure what to do | `sdd next` |
+| The agent keeps asking setup questions | Answer them once: `sdd questions`, then `sdd answer <id> <value>`; "use the defaults" is fine |
+| Acceptance tests were generated in the wrong form | `sdd answer e2e-framework <playwright-python\|playwright-ts\|gherkin>`, then `sdd gen-tests <feature>` again |
+| `feature files exist but "commands.e2e" is not set` | Gherkin runs under your own Cucumber runner; put its command in `.sdd/config.json` |
+| A phase is being skipped | A teammate switched that check off: `sdd lifecycle` shows which and why. `sdd lifecycle enable <check>` restores it |
+| `skipping a check needs a reason` | Add `--reason "..."`; it is recorded for the team |
+
 ## FAQ
 
 **Is this a hosted service?** No. It is a package you install; everything stays in your repository. That is also why your key never has to go anywhere.
 
 **Does it work without Claude?** Yes: `sdd init --agent generic` writes `AGENTS.md` and `.agents/skills`.
+
+**Does it work for my language?** Yes. The tool itself needs Python 3.11+ to run, but the project can be in any language: the profile, the build guidance and the generated acceptance tests follow the project's own stack.
 
 **Can I use it on legacy code with no specs?** Yes. `/sdd-sync` writes a baseline spec of observed behaviour for one capability at a time.
 
